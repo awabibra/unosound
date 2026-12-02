@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="UnoSound von UnoDoSound GmbH: Offline Desktop-Software für macOS und Windows zur Erkennung von Tonart und BPM sowie Batch-Umbenennung von Audiodateien.">
-  <title>UnoSound – Offline Key- &amp; BPM-Finder | UnoDoSound GmbH</title>
+  <meta name="description" content="UnoSound von UnoDoSound GmbH: Offline Desktop-Software für macOS und Windows zur Erkennung von Tonart und BPM.">
+  <title>UnoSound: Offline Key und BPM Finder | UnoDoSound GmbH</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <a href="#hauptinhalt" class="skip-link">Zum Hauptinhalt springen</a>
 
-  <header>
-    <div class="container header-bar">
-      <a href="index.html" class="site-logo">UnoSound</a>
+  <div class="container">
+    <header>
+      <a href="index.html" class="site-logo">
+        <img src="assets/logo.png" alt="UnoSound Logo" width="24" height="24">UnoSound
+      </a>
       <nav aria-label="Hauptmenü">
         <ul>
           <li><a href="index.html" aria-current="page">Startseite</a></li>
@@ -21,52 +24,62 @@
           <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main id="hauptinhalt" class="container" tabindex="-1">
-    <section>
-      <h1>UnoSound – Offline Key- und BPM-Finder</h1>
-      <p>
-        UnoSound ist eine Desktop-Software für macOS und Windows von der UnoDoSound GmbH.
-        Das Programm erkennt Tonart (Key) und Tempo (BPM) Ihrer lokalen Audiodateien
-        (.wav, .mp3, .aiff, .flac) direkt auf dem eigenen Rechner und benennt ganze Ordner
-        automatisch um – vollständig offline und ohne Cloud-Upload.
-      </p>
-      <p class="price">19 € inkl. USt. (Einmalverkauf, kein Abo)</p>
-      <button type="button" id="buy-button" class="buy-button">Jetzt kaufen</button>
-    </section>
+    <main id="hauptinhalt" tabindex="-1">
+      <section>
+        <h1>UnoSound: Offline Key und BPM Finder</h1>
+        <p>
+          UnoSound ist eine Desktop Software der UnoDoSound GmbH für macOS und Windows.
+          Sie erkennt Tonart und Tempo Ihrer lokalen Audiodateien direkt am eigenen Rechner
+          und benennt ganze Ordner automatisch um.
+        </p>
+        <p><strong>Preis: 19 € inkl. USt.</strong> (Einmalverkauf, kein Abo)</p>
+        <button type="button" id="buy-button" aria-expanded="false" aria-controls="checkout-box">Jetzt kaufen</button>
 
-    <section>
-      <h2>Funktionen</h2>
-      <ul class="feature-list">
-        <li>
-          <h3>Offline-Analyse</h3>
-          <p>
-            Erkennt Tonart und BPM für lokale Dateien in den Formaten .wav, .mp3, .aiff und .flac
-            direkt auf macOS und Windows – ganz ohne Internetverbindung oder Cloud-Upload.
-          </p>
-        </li>
-        <li>
-          <h3>Batch-Umbenennung</h3>
-          <p>
-            Benennt ganze Ordner mit Audiodateien in einem Schritt nach Tonart und Tempo um,
-            damit Ihre lokale Musiksammlung übersichtlich bleibt.
-          </p>
-        </li>
-        <li>
-          <h3>Einmalzahlung ohne Abo</h3>
-          <p>
-            Einmalig 19 € inkl. USt. für die dauerhafte Nutzung. Es gibt kein Abonnement und
-            keine laufenden Zusatzkosten.
-          </p>
-        </li>
-      </ul>
-    </section>
-  </main>
+        <div id="checkout-box" hidden>
+          <h3>UnoSound Einzelnutzerlizenz (19 € inkl. USt.)</h3>
+          <form id="checkout-form">
+            <label for="buyer-name">Name</label>
+            <input type="text" id="buyer-name" name="name" required autocomplete="name">
 
-  <footer>
-    <div class="container">
+            <label for="buyer-email">E-Mail</label>
+            <input type="email" id="buyer-email" name="email" required autocomplete="email">
+
+            <button type="submit">Fiktiv bestellen</button>
+          </form>
+          <p id="checkout-message" role="status" aria-live="polite" hidden></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Funktionen</h2>
+        <ul>
+          <li>Erkennt Tonart und BPM von WAV-, MP3-, AIFF- und FLAC-Dateien</li>
+          <li>Läuft vollständig offline auf macOS und Windows ohne Cloud-Upload</li>
+          <li>Benennt ganze Ordner mit Audiodateien in einem Schritt um</li>
+          <li>Einmalzahlung von 19 € inkl. USt. ohne Abonnement</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Vorschau</h2>
+        <img src="assets/ui-mockup.png" alt="Ansicht des UnoSound-Programmfensters mit Track_Demo.wav und Ergebnis 124 BPM und C-Moll." width="680" height="340">
+        <p><small>Programmoberfläche von UnoSound mit Track_Demo.wav (124 BPM | C-Moll).</small></p>
+
+        <img src="assets/studio.jpg" alt="Silberfarbenes Kondensatormikrofon mit schwarzem Popschutz in einem Tonstudio." width="900" height="600">
+        <p><small>Tonstudio Mikrofon (Foto: Jonathan Velasquez, Lizenz: CC0 1.0, Wikimedia Commons).</small></p>
+
+        <h3>Demo-Audiodatei</h3>
+        <audio controls preload="metadata">
+          <source src="assets/demo-loop.wav" type="audio/wav">
+          Ihr Browser unterstützt das Audio-Element nicht.
+        </audio>
+        <p><small>Textbeschreibung: 4 Sekunden langer, rhythmischer Synthesizer-Testclip mit 124 BPM in C-Moll.</small></p>
+      </section>
+    </main>
+
+    <footer>
       <p>&copy; 2026 UnoDoSound GmbH, Wien</p>
       <nav aria-label="Rechtliche Hinweise">
         <ul>
@@ -76,7 +89,7 @@
           <li><a href="barrierefreiheit.html">Barrierefreiheit</a></li>
         </ul>
       </nav>
-    </div>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>
