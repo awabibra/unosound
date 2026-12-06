@@ -34,26 +34,19 @@ if (contactForm && contactStatus) {
   });
 }
 
-const COOKIE_STORAGE_KEY = 'unosound-cookie-consent';
-
-function getStoredCookieConsent() {
+function showCookieBanner(force) {
+  let savedChoice = null;
   try {
-    return window.localStorage.getItem(COOKIE_STORAGE_KEY);
-  } catch (error) {
-    return null;
+    savedChoice = localStorage.getItem('unosound-cookie-consent');
+  } catch (e) {
+    savedChoice = null;
   }
-}
 
-function saveCookieConsent(choice) {
-  try {
-    window.localStorage.setItem(COOKIE_STORAGE_KEY, choice);
-  } catch (error) {
-    // Ignorieren, falls localStorage im Browser blockiert ist
+  if (!force && savedChoice) {
+    return;
   }
-}
 
-function showCookieBanner() {
-  if (getStoredCookieConsent()) {
+  if (document.getElementById('cookie-banner')) {
     return;
   }
 
@@ -88,7 +81,11 @@ function showCookieBanner() {
   acceptNecessaryButton.textContent = 'Nur notwendige';
 
   function handleConsent(choice) {
-    saveCookieConsent(choice);
+    try {
+      localStorage.setItem('unosound-cookie-consent', choice);
+    } catch (e) {
+      // ignore if storage is blocked
+    }
     banner.remove();
     document.body.classList.remove('cookie-banner-open');
   }
@@ -106,4 +103,11 @@ function showCookieBanner() {
   document.body.classList.add('cookie-banner-open');
 }
 
-showCookieBanner();
+const cookieSettingsBtn = document.getElementById('cookie-settings-btn');
+if (cookieSettingsBtn) {
+  cookieSettingsBtn.addEventListener('click', () => {
+    showCookieBanner(true);
+  });
+}
+
+showCookieBanner(false);

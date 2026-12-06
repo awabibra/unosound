@@ -53,13 +53,16 @@
           Beim Aufruf dieser statischen Website (zum Beispiel über GitHub Pages oder Cloudflare Pages)
           speichert der Hostinganbieter automatisch technische Verbindungsdaten in Server-Logfiles.
           Dazu gehören die IP-Adresse, Datum und Uhrzeit des Zugriffs, die aufgerufene Datei und
-          der verwendete Browser.
+          der verwendete Browser. Die Logfiles werden vom Hostinganbieter in der Regel nach einigen
+          Wochen automatisch gelöscht.
         </p>
         <p>
           Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren und
-          stabilen Betrieb der Website). Alle Schriftarten (Plus Jakarta Sans) sowie alle Bilder
-          und Audiodateien liegen lokal auf diesem Server. Es werden keine Anfragen an externe
-          Schriftarten-Server geschickt.
+          stabilen Betrieb der Website). Bei Nutzung von US-Hostinganbietern wie GitHub Pages oder
+          Cloudflare Pages erfolgt eine allfällige Datenübermittlung auf Grundlage des EU-US Data
+          Privacy Framework bzw. von Standardvertragsklauseln. Alle Schriftarten (Plus Jakarta Sans)
+          sowie alle Bilder und Audiodateien liegen lokal auf diesem Server. Es werden keine Anfragen
+          an externe Schriftarten-Server geschickt.
         </p>
       </section>
 
@@ -68,8 +71,10 @@
         <p>
           Für eine Bestellung auf der Startseite werden Name und E-Mail-Adresse eingegeben, um die
           Softwarelizenz bereitzustellen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO
-          (Vertragserfüllung). In der aktuellen Demo läuft der Bestellvorgang nur lokal im Browser;
-          es werden keine Zahlungsdaten erhoben oder an einen Server übertragen.
+          (Vertragserfüllung). Im regulären Webshop-Betrieb würden Rechnungs- und Bestelldaten
+          aufgrund steuerrechtlicher Aufbewahrungspflichten (§ 132 BAO) sieben Jahre lang gespeichert.
+          In der aktuellen Demo läuft der Bestellvorgang nur lokal im Browser; es werden keine
+          Zahlungsdaten erhoben oder an einen Server übertragen.
         </p>
       </section>
 
@@ -79,24 +84,24 @@
           Bei Nutzung des Formulars auf der <a href="kontakt.html">Kontaktseite</a> werden Name,
           E-Mail-Adresse und Nachricht zur Bearbeitung der Anfrage verwendet. Rechtsgrundlage ist
           Art. 6 Abs. 1 lit. b DSGVO bei vorvertraglichen Anfragen bzw. Art. 6 Abs. 1 lit. f DSGVO.
-          In dieser Demo wird das Formular nur lokal im Browser simuliert und sendet keine Daten an
-          einen Server.
+          Im Echtbetrieb werden Anfragen zur Bearbeitung und für allfällige Rückfragen maximal sechs
+          Monate gespeichert. In dieser Demo wird das Formular nur lokal im Browser simuliert und
+          sendet keine Daten an einen Server.
         </p>
       </section>
 
       <section>
         <h2>5. Cookies und Analyse-Tools</h2>
         <p>
-          Beim ersten Besuch erscheint ein Cookie-Banner. Die Auswahl wird lokal im Browserspeicher
-          (<code>localStorage</code> unter dem Schlüssel <code>unosound-cookie-consent</code>)
-          gespeichert. Die notwendige Speicherung stützt sich auf § 165 Abs. 3 TKG 2021 bzw.
+          Beim ersten Besuch erscheint ein Cookie-Banner. Die Auswahl wird lokal im Browser gespeichert.
+          Die notwendige Speicherung stützt sich auf § 165 Abs. 3 TKG 2021 bzw.
           Art. 6 Abs. 1 lit. f DSGVO. Optionale Analyse-Cookies würden auf einer Einwilligung nach
           Art. 6 Abs. 1 lit. a DSGVO beruhen.
         </p>
         <p>
           Die im Banner genannten Analyse-Tools sind hier simuliert. Es werden keine
-          Tracking-Skripte von Drittanbietern geladen. Die gespeicherte Auswahl lässt sich
-          jederzeit über die Browsereinstellungen löschen.
+          Tracking-Skripte von Drittanbietern geladen. Sie können Ihre Auswahl jederzeit über den
+          Punkt „Cookie-Einstellungen“ in der Fußzeile wieder ändern oder widerrufen.
         </p>
       </section>
 
@@ -128,6 +133,7 @@
           <li><a href="datenschutz.html" aria-current="page">Datenschutz</a></li>
           <li><a href="urheberrecht.html">Urheberrecht</a></li>
           <li><a href="barrierefreiheit.html">Barrierefreiheit</a></li>
+          <li><button type="button" class="link-button" id="cookie-settings-btn">Cookie-Einstellungen</button></li>
         </ul>
       </nav>
     </footer>
