@@ -15,8 +15,95 @@ if (buyButton && checkoutBox && checkoutForm) {
     event.preventDefault();
     const email = emailInput.value.trim();
     checkoutMessage.textContent =
-      `Vielen Dank für Ihre fiktive Bestellung! Der Download-Link wurde an ${email} gesendet.`;
+      `Bestellung abgeschlossen (Demo). Der Download-Link würde an ${email} gesendet werden.`;
     checkoutMessage.hidden = false;
     checkoutForm.reset();
   });
 }
+
+const contactForm = document.getElementById('contact-form');
+const contactStatus = document.getElementById('contact-status');
+
+if (contactForm && contactStatus) {
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    contactStatus.textContent =
+      'Danke für Ihre Nachricht. Sie wurde im Demo-Modus übermittelt.';
+    contactStatus.hidden = false;
+    contactForm.reset();
+  });
+}
+
+const COOKIE_STORAGE_KEY = 'unosound-cookie-consent';
+
+function getStoredCookieConsent() {
+  try {
+    return window.localStorage.getItem(COOKIE_STORAGE_KEY);
+  } catch (error) {
+    return null;
+  }
+}
+
+function saveCookieConsent(choice) {
+  try {
+    window.localStorage.setItem(COOKIE_STORAGE_KEY, choice);
+  } catch (error) {
+    // Ignorieren, falls localStorage im Browser blockiert ist
+  }
+}
+
+function showCookieBanner() {
+  if (getStoredCookieConsent()) {
+    return;
+  }
+
+  const banner = document.createElement('aside');
+  banner.id = 'cookie-banner';
+  banner.className = 'cookie-banner';
+  banner.setAttribute('aria-label', 'Cookie-Einstellungen');
+
+  const inner = document.createElement('div');
+  inner.className = 'cookie-banner-inner';
+
+  const text = document.createElement('p');
+  text.textContent =
+    'Diese Website verwendet notwendige Speicherfunktionen und optionale Analyse-Cookies. Sie können selbst entscheiden, welche Sie zulassen möchten. Details stehen in der ';
+
+  const privacyLink = document.createElement('a');
+  privacyLink.href = 'datenschutz.html';
+  privacyLink.textContent = 'Datenschutzerklärung';
+  text.appendChild(privacyLink);
+  text.appendChild(document.createTextNode('.'));
+
+  const actions = document.createElement('div');
+  actions.className = 'cookie-banner-actions';
+
+  const acceptAllButton = document.createElement('button');
+  acceptAllButton.type = 'button';
+  acceptAllButton.textContent = 'Alle akzeptieren';
+
+  const acceptNecessaryButton = document.createElement('button');
+  acceptNecessaryButton.type = 'button';
+  acceptNecessaryButton.className = 'button-secondary';
+  acceptNecessaryButton.textContent = 'Nur notwendige';
+
+  function handleConsent(choice) {
+    saveCookieConsent(choice);
+    banner.remove();
+    document.body.classList.remove('cookie-banner-open');
+  }
+
+  acceptAllButton.addEventListener('click', () => handleConsent('all'));
+  acceptNecessaryButton.addEventListener('click', () => handleConsent('necessary'));
+
+  actions.appendChild(acceptAllButton);
+  actions.appendChild(acceptNecessaryButton);
+  inner.appendChild(text);
+  inner.appendChild(actions);
+  banner.appendChild(inner);
+
+  document.body.appendChild(banner);
+  document.body.classList.add('cookie-banner-open');
+}
+
+showCookieBanner();
