@@ -1,113 +1,78 @@
-const buyButton = document.getElementById('buy-button');
-const checkoutBox = document.getElementById('checkout-box');
-const checkoutForm = document.getElementById('checkout-form');
-const emailInput = document.getElementById('buyer-email');
-const checkoutMessage = document.getElementById('checkout-message');
+// kaufen button
+var buybtn = document.getElementById('buy-button');
+var box = document.getElementById('checkout-box');
+var form = document.getElementById('checkout-form');
+var msg = document.getElementById('checkout-message');
 
-if (buyButton && checkoutBox && checkoutForm) {
-  buyButton.addEventListener('click', () => {
-    const isHidden = checkoutBox.hidden;
-    checkoutBox.hidden = !isHidden;
-    buyButton.setAttribute('aria-expanded', String(isHidden));
-  });
+if (buybtn && box && form) {
+  buybtn.onclick = function () {
+    box.hidden = !box.hidden;
+  };
 
-  checkoutForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const email = emailInput.value.trim();
-    checkoutMessage.textContent =
-      `Bestellung abgeschlossen (Demo). Der Download-Link würde an ${email} gesendet werden.`;
-    checkoutMessage.hidden = false;
-    checkoutForm.reset();
-  });
+  form.onsubmit = function (e) {
+    e.preventDefault();
+    var mail = document.getElementById('buyer-email').value.trim();
+    msg.textContent = 'Bestellung abgeschlossen (Demo). Der Download-Link würde an ' + mail + ' gesendet werden.';
+    msg.hidden = false;
+    form.reset();
+  };
 }
 
-const contactForm = document.getElementById('contact-form');
-const contactStatus = document.getElementById('contact-status');
+// kontakt
+var cform = document.getElementById('contact-form');
+var cmsg = document.getElementById('contact-status');
 
-if (contactForm && contactStatus) {
-  contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    contactStatus.textContent =
-      'Danke für Ihre Nachricht. Sie wurde im Demo-Modus übermittelt.';
-    contactStatus.hidden = false;
-    contactForm.reset();
-  });
+if (cform && cmsg) {
+  cform.onsubmit = function (e) {
+    e.preventDefault();
+    cmsg.textContent = 'Danke für Ihre Nachricht. Sie wurde im Demo-Modus übermittelt.';
+    cmsg.hidden = false;
+    cform.reset();
+  };
 }
 
-function showCookieBanner(force) {
-  let savedChoice = null;
-  try {
-    savedChoice = localStorage.getItem('unosound-cookie-consent');
-  } catch (e) {
-    savedChoice = null;
-  }
-
-  if (!force && savedChoice) {
+// cookie banner
+function openCookies(force) {
+  if (!force && localStorage.getItem('cookies')) {
     return;
   }
-
   if (document.getElementById('cookie-banner')) {
     return;
   }
 
-  const banner = document.createElement('aside');
-  banner.id = 'cookie-banner';
-  banner.className = 'cookie-banner';
-  banner.setAttribute('aria-label', 'Cookie-Einstellungen');
+  var div = document.createElement('aside');
+  div.id = 'cookie-banner';
+  div.className = 'cookie-banner';
+  div.setAttribute('aria-label', 'Cookie-Einstellungen');
+  div.innerHTML =
+    '<div class="cookie-banner-inner">' +
+    '<p>Diese Website verwendet notwendige Speicherfunktionen und optionale Analyse-Cookies. Details stehen in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
+    '<div class="cookie-banner-actions">' +
+    '<button type="button" id="c-all">Alle akzeptieren</button>' +
+    '<button type="button" id="c-min" class="button-secondary">Nur notwendige</button>' +
+    '</div></div>';
 
-  const inner = document.createElement('div');
-  inner.className = 'cookie-banner-inner';
-
-  const text = document.createElement('p');
-  text.textContent =
-    'Diese Website verwendet notwendige Speicherfunktionen und optionale Analyse-Cookies. Sie können selbst entscheiden, welche Sie zulassen möchten. Details stehen in der ';
-
-  const privacyLink = document.createElement('a');
-  privacyLink.href = 'datenschutz.html';
-  privacyLink.textContent = 'Datenschutzerklärung';
-  text.appendChild(privacyLink);
-  text.appendChild(document.createTextNode('.'));
-
-  const actions = document.createElement('div');
-  actions.className = 'cookie-banner-actions';
-
-  const acceptAllButton = document.createElement('button');
-  acceptAllButton.type = 'button';
-  acceptAllButton.textContent = 'Alle akzeptieren';
-
-  const acceptNecessaryButton = document.createElement('button');
-  acceptNecessaryButton.type = 'button';
-  acceptNecessaryButton.className = 'button-secondary';
-  acceptNecessaryButton.textContent = 'Nur notwendige';
-
-  function handleConsent(choice) {
-    try {
-      localStorage.setItem('unosound-cookie-consent', choice);
-    } catch (e) {
-      // ignore if storage is blocked
-    }
-    banner.remove();
-    document.body.classList.remove('cookie-banner-open');
-  }
-
-  acceptAllButton.addEventListener('click', () => handleConsent('all'));
-  acceptNecessaryButton.addEventListener('click', () => handleConsent('necessary'));
-
-  actions.appendChild(acceptAllButton);
-  actions.appendChild(acceptNecessaryButton);
-  inner.appendChild(text);
-  inner.appendChild(actions);
-  banner.appendChild(inner);
-
-  document.body.appendChild(banner);
+  document.body.appendChild(div);
   document.body.classList.add('cookie-banner-open');
+
+  document.getElementById('c-all').onclick = function () {
+    localStorage.setItem('cookies', 'all');
+    div.remove();
+    document.body.classList.remove('cookie-banner-open');
+  };
+
+  document.getElementById('c-min').onclick = function () {
+    localStorage.setItem('cookies', 'min');
+    div.remove();
+    document.body.classList.remove('cookie-banner-open');
+  };
 }
 
-const cookieSettingsBtn = document.getElementById('cookie-settings-btn');
-if (cookieSettingsBtn) {
-  cookieSettingsBtn.addEventListener('click', () => {
-    showCookieBanner(true);
-  });
+var cbtn = document.getElementById('cookie-settings-btn');
+if (cbtn) {
+  cbtn.onclick = function () {
+    openCookies(true);
+  };
 }
 
-showCookieBanner(false);
+openCookies(false);
