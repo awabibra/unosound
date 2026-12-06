@@ -6,6 +6,7 @@
   <meta name="description" content="UnoSound von UnoDoSound GmbH: Offline Desktop-Software für macOS und Windows zur Erkennung von Tonart und BPM.">
   <title>UnoSound: Offline Key und BPM Finder | UnoDoSound GmbH</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -14,7 +15,7 @@
   <div class="container">
     <header>
       <a href="index.html" class="site-logo">
-        <img src="assets/logo.png" alt="UnoSound Logo" width="24" height="24">UnoSound
+        <img src="assets/logo.png" alt="" width="24" height="24">UnoSound
       </a>
       <nav aria-label="Hauptmenü">
         <ul>
@@ -27,14 +28,14 @@
     </header>
 
     <main id="hauptinhalt" tabindex="-1">
-      <section>
+      <section class="hero">
         <h1>UnoSound: Offline Key und BPM Finder</h1>
         <p>
           UnoSound ist eine Desktop Software der UnoDoSound GmbH für macOS und Windows.
           Sie erkennt Tonart und Tempo Ihrer lokalen Audiodateien direkt am eigenen Rechner
           und benennt ganze Ordner automatisch um.
         </p>
-        <p><strong>Preis: 19 € inkl. USt.</strong> (Einmalverkauf, kein Abo)</p>
+        <p class="price"><strong>Preis: 19 € inkl. USt.</strong> (Einmalverkauf, kein Abo)</p>
         <button type="button" id="buy-button" aria-expanded="false" aria-controls="checkout-box">Jetzt kaufen</button>
 
         <div id="checkout-box" hidden>
@@ -64,22 +65,32 @@
 
       <section>
         <h2>Vorschau</h2>
-        <img src="assets/ui-mockup.png" alt="Ansicht des UnoSound-Programmfensters mit Track_Demo.wav und Ergebnis 124 BPM und C-Moll." width="680" height="340">
-        <p><small>Programmoberfläche von UnoSound mit Track_Demo.wav (124 BPM | C-Moll).</small></p>
+        <div class="preview-block">
+          <h3>Programmoberfläche</h3>
+          <img src="assets/ui-mockup.png" alt="Ansicht des UnoSound-Programmfensters mit Track_Demo.wav und Ergebnis 124 BPM und C-Moll." width="680" height="340">
+          <p><small>Programmoberfläche von UnoSound mit Track_Demo.wav (124 BPM | C-Moll).</small></p>
+        </div>
 
-        <h3>Analyse-Animation</h3>
-        <img src="assets/demo.mp4" alt="Animation: Ein Fortschrittsbalken scannt die Datei Track_Demo.wav und zeigt danach das Ergebnis 124 BPM, C-Moll." width="680" height="180">
-        <p><small>So läuft eine Analyse ab: UnoSound liest die Datei einmal durch und zeigt dann 124 BPM · C-Moll (Animation, 4 Sekunden, ohne Ton).</small></p>
+        <div class="preview-block">
+          <h3>Analyse-Animation</h3>
+          <img src="assets/demo.mp4" alt="Animation: Ein Fortschrittsbalken scannt die Datei Track_Demo.wav und zeigt danach das Ergebnis 124 BPM, C-Moll." width="680" height="180">
+          <p><small>So läuft eine Analyse ab: UnoSound liest die Datei einmal durch und zeigt dann 124 BPM · C-Moll (Animation, 4 Sekunden, ohne Ton).</small></p>
+        </div>
 
-        <img src="assets/studio.jpg" alt="Silberfarbenes Kondensatormikrofon mit schwarzem Popschutz in einem Tonstudio." width="900" height="600">
-        <p><small>Tonstudio Mikrofon (Foto: Jonathan Velasquez, Lizenz: CC0 1.0, Wikimedia Commons).</small></p>
+        <div class="preview-block">
+          <h3>Tonstudio</h3>
+          <img src="assets/studio.jpg" alt="Silberfarbenes Kondensatormikrofon mit schwarzem Popschutz in einem Tonstudio." width="900" height="600">
+          <p><small>Tonstudio Mikrofon (Foto: Jonathan Velasquez, Lizenz: CC0 1.0, Wikimedia Commons).</small></p>
+        </div>
 
-        <h3>Demo-Audiodatei</h3>
-        <audio controls preload="metadata">
-          <source src="assets/demo-loop.wav" type="audio/wav">
-          Ihr Browser unterstützt das Audio-Element nicht.
-        </audio>
-        <p><small>Textbeschreibung: 4 Sekunden langer, rhythmischer Synthesizer-Testclip mit 124 BPM in C-Moll.</small></p>
+        <div class="preview-block">
+          <h3>Demo-Audiodatei</h3>
+          <audio controls preload="metadata">
+            <source src="assets/demo-loop.wav" type="audio/wav">
+            Ihr Browser unterstützt das Audio-Element nicht.
+          </audio>
+          <p><small>Textbeschreibung: 4 Sekunden langer, rhythmischer Synthesizer-Testclip mit 124 BPM in C-Moll.</small></p>
+        </div>
       </section>
     </main>
 
