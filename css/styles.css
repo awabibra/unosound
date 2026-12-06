@@ -31,7 +31,7 @@ body {
 .container { max-width: 820px; margin: 0 auto; padding: 16px 20px; }
 img { max-width: 100%; height: auto; }
 a { color: #004499; }
-a:focus, button:focus, input:focus, textarea:focus, audio:focus {
+a:focus, button:focus, input:focus, textarea:focus, audio:focus, video:focus {
   outline: 3px solid #004499;
   outline-offset: 2px;
 }
@@ -83,6 +83,7 @@ main ul li { margin-bottom: 6px; }
 .price { font-size: 1.05rem; margin: 12px 0; }
 .preview-block { margin-bottom: 22px; }
 .preview-block img { border: 1px solid #d5dce6; border-radius: 6px; display: block; }
+video { max-width: 100%; height: auto; border: 1px solid #d5dce6; border-radius: 6px; display: block; }
 
 /* formulare */
 button {
