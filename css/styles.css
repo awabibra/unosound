@@ -28,7 +28,7 @@ body {
 .container { max-width: 720px; margin: 0 auto; padding: 15px; }
 img { max-width: 100%; height: auto; }
 a { color: #004499; }
-a:focus, button:focus, input:focus, textarea:focus, main:focus { outline: 3px solid #004499; outline-offset: 2px; }
+a:focus, button:focus, input:focus, textarea:focus, audio:focus, main:focus { outline: 3px solid #004499; outline-offset: 2px; }
 
 .skip-link {
   position: absolute;
@@ -57,14 +57,14 @@ button { background: #004499; color: #ffffff; border: none; padding: 8px 16px; f
 button:hover { background: #003377; }
 
 #checkout-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid #cccccc; }
+#checkout-box h2 { font-size: 1.05rem; margin: 0 0 8px; }
 label { display: block; margin-top: 8px; }
 input, textarea { display: block; width: 100%; box-sizing: border-box; padding: 6px; margin: 4px 0 10px; border: 1px solid #222222; font: inherit; }
 input { max-width: 320px; }
 textarea { max-width: 480px; resize: vertical; }
 
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
-th, td { border: 1px solid #cccccc; padding: 6px 8px; text-align: left; }
-td { overflow-wrap: anywhere; }
+th, td { border: 1px solid #cccccc; padding: 6px 8px; text-align: left; overflow-wrap: anywhere; }
 caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
 tbody th[colspan] { background: #f2f2f2; }
 
@@ -87,4 +87,8 @@ tbody th[colspan] { background: #f2f2f2; }
 .cookie-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .button-secondary { background: #ffffff; color: #222222; border: 1px solid #222222; }
 .button-secondary:hover { background: #e6e6e6; }
-body.cookie-banner-open { padding-bottom: 140px; }
+body.cookie-banner-open { padding-bottom: 180px; }
+body.cookie-banner-open a,
+body.cookie-banner-open button,
+body.cookie-banner-open input,
+body.cookie-banner-open textarea { scroll-margin-bottom: 180px; }
